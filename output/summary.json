@@ -1,0 +1,30 @@
+{
+  "pool_clips":600000,
+  "pool_hours":10000.0,
+  "budget_hours":100.0,
+  "selected_clips":5999,
+  "selected_hours":99.98,
+  "hours_per_lane":{
+    "random":10.0,
+    "ranked":69.98,
+    "targeted":20.0
+  },
+  "event_share":{
+    "pool":0.037,
+    "selected":0.557
+  },
+  "avg_signals_selected":{
+    "uncertainty":0.894,
+    "rarity":0.874,
+    "novelty":0.873,
+    "events":0.465
+  },
+  "top_scenarios_selected":{
+    "day|clear|quarry":824,
+    "day|dust|quarry":516,
+    "day|fog|farm":398,
+    "night|clear|construction":351,
+    "day|fog|quarry":339
+  },
+  "runtime_seconds":19.6
+}
