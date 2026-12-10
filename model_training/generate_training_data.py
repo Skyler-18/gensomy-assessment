@@ -4,9 +4,6 @@ Step 1a: create the data the current model is trained on.
 - train.csv : labelled clips the model learns from. Biased on purpose (mostly daytime,
               no quarry site), like the early data of a young fleet.
 - test.csv  : golden test set with the normal fleet mix, used to check the model.
-
-Run from the project root:
-    python model_training/generate_training_data.py
 """
 
 import os

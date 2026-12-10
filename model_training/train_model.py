@@ -3,9 +3,6 @@ Step 1b: train the current model and save its weights to model.pkl.
 
 The model is trained once here and then only loaded in the notebook, like a deployed
 model in a real system. Re-run this when new labelled data is added to train.csv.
-
-Run from the project root:
-    python model_training/train_model.py
 """
 
 import os
