@@ -6,9 +6,9 @@ The fleet records 10,000 hours of new data, but we can only label 100 hours. Thi
 
 | Deliverable | File |
 | --- | --- |
-| Technical design (architecture diagram) | [deliverables/Architecture_Diagram.png](deliverables/Architectural_Diagram.jpg) |
-| Design document | [deliverables/Design_Document.pdf](deliverables/Design_Document.docx) |
-| Presentation | [deliverables/Presentation.pdf](deliverables/Presentation.pptx) |
+| Technical design (architecture diagram) | [deliverables/Architectural_Diagram.jpg](deliverables/Architectural_Diagram.jpg) |
+| Design document | [deliverables/Design_Document.docx](deliverables/Design_Document.docx) |
+| Presentation | [deliverables/Presentation.pptx](deliverables/Presentation.pptx) |
 | Practical implementation (data selection) | This repository, described below |
 
 ## Project structure
