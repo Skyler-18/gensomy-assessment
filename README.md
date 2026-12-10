@@ -2,6 +2,15 @@
 
 The fleet records 10,000 hours of new data, but we can only label 100 hours. This project picks **which** 100 hours to label, so the model improves the most for the money spent on labelling.
 
+## Deliverables
+
+| Deliverable | File |
+| --- | --- |
+| Technical design (architecture diagram) | [deliverables/Architecture_Diagram.png](deliverables/Architecture_Diagram.jpg) |
+| Design document | [deliverables/Design_Document.pdf](deliverables/Design_Document.docx) |
+| Presentation | [deliverables/Presentation.pdf](deliverables/Presentation.pptx) |
+| Practical implementation (data selection) | This repository, described below |
+
 ## Project structure
 
 ```
@@ -35,7 +44,8 @@ jupyter notebook data_selection.ipynb           # run all cells
 python simulate.py                              # optional, ~10 min
 pytest -q
 ```
-**Example input:** `model_training/train.csv`, `fleet_data/pool.csv` (generated). **Example output:** `output/selected_clips.csv` (ranked clips with scores and a reason for each) and `output/summary.json`.
+**Example input:** `model_training/train.csv`, `fleet_data/pool.csv` (generated). 
+**Example output:** `output/selected_clips.csv` (ranked clips with scores and a reason for each) and `output/summary.json`.
 
 ## How a clip is scored
 
