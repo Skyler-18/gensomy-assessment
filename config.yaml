@@ -1,0 +1,39 @@
+# synthetic data settings (same seed = same fake "world" for training data and fleet data)
+data_seed: 42
+fleet_hours: 10000        # size of the new fleet data to select from
+n_train_clips: 3000       # labelled clips the current model is trained on
+n_test_clips: 5000        # golden test set to check the trained model
+
+# annotation budget: 1% of the pool (100 h out of 10,000 h)
+# set budget_hours to use a fixed number of hours instead
+budget_fraction: 0.01
+budget_hours: null
+
+# how much each signal counts in the value score
+weights:
+  uncertainty: 0.40
+  rarity: 0.25
+  novelty: 0.20
+  events: 0.15
+
+# 0-1 importance of each on-vehicle event
+event_severity:
+  safety_stop: 1.0
+  operator_takeover: 0.9
+  hard_brake: 0.7
+  sensor_disagreement: 0.5
+
+selection:
+  split:
+    ranked: 0.70
+    targeted: 0.20
+    random: 0.10
+  max_similarity: 0.97      # skip clips almost identical to an already picked one
+  max_scenario_share: 0.15  # one scenario can't fill more than 15% of the ranked part
+  max_class_share: 0.35     # one predicted class can't fill more than 35% of the ranked part
+  weak_slices:              # from the last model evaluation
+    - [time_of_day, night]
+    - [weather, dust]
+    - [hazard_hint, person]
+
+seed: 7

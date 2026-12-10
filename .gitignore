@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# big generated data (re-create with fleet_data/generate_fleet_data.py)
+fleet_data/*.csv
