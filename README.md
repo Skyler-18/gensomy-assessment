@@ -35,6 +35,7 @@ jupyter notebook data_selection.ipynb           # run all cells
 python simulate.py                              # optional, ~10 min
 pytest -q
 ```
+**Example input:** `model_training/train.csv`, `fleet_data/pool.csv` (generated). **Example output:** `output/selected_clips.csv` (ranked clips with scores and a reason for each) and `output/summary.json`.
 
 ## How a clip is scored
 
@@ -49,11 +50,13 @@ Every clip gets 4 signals, each 0 to 1:
 
 `value_score = 0.40*uncertainty + 0.25*rarity + 0.20*novelty + 0.15*events`
 
+## Design decisions
+
 **Why 5 models of the same type?** On scenes the model knows well, all 5 agree. On scenes it has rarely seen (night, quarry), each has learned something slightly different, so they disagree. That disagreement shows where labels will help.
 
 **Why logistic regression?** It is fast and runs on a laptop, and it gives probabilities. In production this would be the real detector (e.g. YOLO), with MC dropout instead of 5 separately trained models to keep it cheap. Only the model part changes.
 
-## How the budget is filled
+## How the 100-hour labelling budget is filled
 
 | Part | Share | Rule |
 | --- | --- | --- |
@@ -71,7 +74,7 @@ The 100 hours is an upper limit: clips are added until the next one would go ove
 - Quarry accuracy: 0.25 (the model has never seen a quarry site).
 - Person recall: 0.73.
 
-**Selection on 10,000 h** (from the notebook, about 15 s):
+**Selection on 10,000 h**:
 
 | | Whole pool | Selected 100 h |
 | --- | --- | --- |
@@ -92,10 +95,10 @@ The true labels are only used for this check after selection, never for selectin
 | After 4 rounds | Accuracy | Macro F1 | Person recall | Night acc. | Quarry acc. |
 | --- | --- | --- | --- | --- | --- |
 | Random | 0.917 | 0.834 | 0.659 | 0.788 | 0.908 |
-| Uncertainty only | 0.921 | 0.843 | 0.677 | 0.795 | 0.913 |
-| **My approach** | 0.918 | 0.835 | **0.763** | 0.781 | **0.919** |
+| Uncertainty only | 0.921 | 0.841 | 0.674 | 0.795 | 0.916 |
+| **My approach** | 0.918 | 0.834 | **0.762** | 0.784 | **0.918** |
 
-**About +10 points of person recall** over random, which is the most important metric for safety. The trade-off is about 1 point of night accuracy. The weights in `config.yaml` control this balance, and the simulation can test any change first.
+**About +10 points of person recall** over random, which is the most important metric for safety. The trade-off is slightly lower night accuracy (about 0.5 point below random, 1 point below uncertainty-only). The weights in `config.yaml` control this balance, and the simulation can test any change first.
 
 ## Assumptions
 

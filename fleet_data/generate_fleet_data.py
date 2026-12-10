@@ -5,7 +5,7 @@ Step 2: create the new, unlabelled fleet data we have to select from (10,000 hou
 - pool_true_labels.csv : the real labels, kept separate. Selection never reads this;
                          only simulate.py and the tests use it, in place of a labelling team.
 
-It generated 10,000 hours data from config.yaml
+It generated 10,000 hours of data from config.yaml
 We can use "--hours 100" for a small quick version
 """
 
